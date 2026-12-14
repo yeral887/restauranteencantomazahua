@@ -1,0 +1,11 @@
+(()=>{const r=Math.random,R=document.documentElement;
+const fx=document.createElement('div');fx.id='fx';fx.innerHTML=Array.from({length:24},()=>`<i style="left:${r()*100}%;--s:${3+r()*6}px;--d:${14+r()*20}s;--l:${-r()*30}s;--x:${(r()-.5)*180}px"></i>`).join('');document.body.prepend(fx);
+const pg=document.createElement('div');pg.id='pg';document.body.prepend(pg);
+const sc=()=>{pg.style.width=scrollY/(R.scrollHeight-innerHeight||1)*100+'%';R.style.setProperty('--py',scrollY+'px')};addEventListener('scroll',sc,{passive:true});sc();
+addEventListener('pointermove',e=>{R.style.setProperty('--mx',e.clientX+'px');R.style.setProperty('--my',e.clientY+'px')});
+$$('.g>.glass').forEach(c=>{c.classList.add('tl');c.onpointermove=e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-4px)`};c.onpointerleave=()=>c.style.transform=''});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const t=e.target,n=+t.dataset.n,s=performance.now(),f=q=>{const p=Math.min(1,(q-s)/1800);t.textContent='+'+Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}));$$('[data-n]').forEach(x=>io.observe(x));
+const im=['pasillo','xv','pista','postre','salon','limon','resto','chef'],mk=a=>a.concat(a).map(n=>`<img src="assets/${n}.jpg" alt="Foto del salón: ${n}" loading=lazy>`).join('');
+$('#m1').innerHTML=mk(im);$('#m2').innerHTML=mk([...im].reverse());
+const lb=$('#lb');$$('.mq img').forEach(i=>i.onclick=()=>{lb.innerHTML=`<img src="${i.src}" alt="${i.alt}" style="width:100%;border-radius:14px">`;lb.showModal()});lb.onclick=()=>lb.close();
+})();
